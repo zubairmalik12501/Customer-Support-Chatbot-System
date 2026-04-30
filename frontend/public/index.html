@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Returns AI Command Center</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/assets/styles.css">
+</head>
+<body>
+    <div class="shell">
+        <aside class="sidebar">
+            <div>
+                <p class="eyebrow">AI Returns Ops</p>
+                <h1>Customer Support Chatbot System</h1>
+                <p class="sidebar-copy">Automated return handling with LangGraph orchestration, pickup scheduling, tracking, and refund completion.</p>
+            </div>
+            <nav class="nav">
+                <button class="nav-link active" data-view="chat">Chatbot</button>
+                <button class="nav-link" data-view="dashboard">Overview</button>
+                <button class="nav-link" data-view="orders">Orders</button>
+                <button class="nav-link" data-view="returns">Returns</button>
+            </nav>
+            <div class="sidebar-card">
+                <span>Demo order IDs</span>
+                <code>ORD-1001</code>
+                <code>ORD-1002</code>
+                <code>ORD-1003</code>
+            </div>
+        </aside>
+
+        <main class="content">
+            <section class="view active" id="view-chat">
+                <div class="panel hero">
+                    <div>
+                        <p class="eyebrow">ChatGPT-style assistant</p>
+                        <h2>Start a return, schedule pickup, or track progress</h2>
+                    </div>
+                    <div class="hero-chip">LangGraph Stateful Workflow</div>
+                </div>
+
+                <div class="chat-layout">
+                    <section class="panel chat-panel">
+                        <div class="chat-header">
+                            <div>
+                                <h3>Support Chat</h3>
+                                <p>Persistent session with automated return flow.</p>
+                            </div>
+                            <div class="mono" id="session-id-label"></div>
+                        </div>
+                        <div class="messages" id="messages"></div>
+                        <form class="composer" id="chat-form">
+                            <textarea id="chat-input" rows="2" placeholder="Example: I want to return ORD-1001 because the headphones are damaged."></textarea>
+                            <div class="composer-actions">
+                                <span class="hint">Use `YYYY-MM-DD` and a pickup slot like `09:00-12:00` when scheduling.</span>
+                                <button type="submit" class="primary">Send</button>
+                            </div>
+                        </form>
+                    </section>
+
+                    <aside class="panel state-panel">
+                        <h3>Workflow State</h3>
+                        <pre id="state-view">{}</pre>
+                    </aside>
+                </div>
+            </section>
+
+            <section class="view" id="view-dashboard">
+                <div class="panel">
+                    <p class="eyebrow">Admin dashboard</p>
+                    <h2>Operations overview</h2>
+                    <div class="stats-grid" id="stats-grid"></div>
+                </div>
+            </section>
+
+            <section class="view" id="view-orders">
+                <div class="panel">
+                    <div class="section-head">
+                        <div>
+                            <p class="eyebrow">Orders</p>
+                            <h2>Orders List</h2>
+                        </div>
+                        <button class="secondary" id="refresh-orders">Refresh</button>
+                    </div>
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Order ID</th>
+                                    <th>Product</th>
+                                    <th>Delivered</th>
+                                    <th>Status</th>
+                                    <th>Condition</th>
+                                    <th>Amount</th>
+                                </tr>
+                            </thead>
+                            <tbody id="orders-table"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <section class="view" id="view-returns">
+                <div class="panel">
+                    <div class="section-head">
+                        <div>
+                            <p class="eyebrow">Return management</p>
+                            <h2>Return Status Tracking</h2>
+                        </div>
+                        <div class="filters">
+                            <input type="text" id="return-order-filter" placeholder="Search by order ID">
+                            <select id="return-status-filter">
+                                <option value="">All statuses</option>
+                                <option value="pickup_scheduled">pickup_scheduled</option>
+                                <option value="picked">picked</option>
+                                <option value="in_transit">in_transit</option>
+                                <option value="received">received</option>
+                                <option value="refund_processed">refund_processed</option>
+                            </select>
+                            <button class="secondary" id="apply-return-filters">Filter</button>
+                        </div>
+                    </div>
+                    <div id="returns-grid" class="returns-grid"></div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script type="module" src="/assets/app.js"></script>
+</body>
+</html>

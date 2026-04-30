@@ -1,0 +1,22 @@
+[
+    {
+        "query": "What are your business hours?",
+        "response": "Our business hours are Monday through Friday, from 9:00 AM to 5:00 PM EST."
+    },
+    {
+        "query": "How can I reset my password?",
+        "response": "You can reset your password by clicking on the 'Forgot Password' link on the login page and following the instructions sent to your email."
+    },
+    {
+        "query": "What is your return policy?",
+        "response": "We offer a 30-day return policy for most items. The items must be in their original condition. Please contact support to initiate a return."
+    },
+    {
+        "query": "How do I contact customer support?",
+        "response": "You can contact customer support via this chat interface, or by emailing support@example.com."
+    },
+    {
+        "query": "Where are you located?",
+        "response": "Our headquarters are located in New York City, but we serve customers globally."
+    }
+]
